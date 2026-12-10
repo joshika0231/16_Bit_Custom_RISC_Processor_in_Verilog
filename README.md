@@ -37,23 +37,6 @@ Every instruction is 32 bits wide and decoded into the following fields:
 
 ---
 
-## How I Tested It (`cpu1.mem`)
-
-To verify that the ALU, condition flags, and conditional branching work together, I wrote a 9-instruction hex program in `cpu1.mem` that multiplies **`5 x 6 = 30` (`0x001E`)** using a `JNOZERO` loop:
-
-1. Loads `5` into `GPR[0]`, `6` into `GPR[1]`, `0` into `GPR[2]` (accumulator), and `6` into `GPR[3]` (loop counter).
-2. Loops through `ADD` and `SUBI` using `JNOZERO 4` until `GPR[3]` hits zero.
-3. Copies the final result (`30`) into `GPR[4]` and freezes execution with `HALT`.
-
----
-
-## Files in This Repo
-
-* `top.v` — Complete processor RTL (decoder, ALU, condition flags, memories, and 6-state FSM)
-* `proc_tb.v` — Testbench providing clock, reset, and simulation runtime
-* `cpu1.mem` — Hexadecimal machine-code program loaded via `$readmemh`
-
----
 
 ## Running the Simulation (Vivado)
 
